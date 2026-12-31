@@ -348,10 +348,7 @@ is installed only on a click.
    `PixelPerch-Setup-arm64.exe`, `PixelPerch-portable-arm64.zip`,
    `update-arm64.json`. If the script stops after the tag was pushed, create the
    release by hand with all six (`gh release create vX.Y.Z <files> --latest`).
-5. The README and the wiki go with it: draw all pictures again
-   (`python scripts\pictures.py`) and look at each one, then look for the old
-   version number, the number of languages and "newest version" in both.
-6. **Only the owner says when.** Nothing is pushed or published before that: not
+5. **Only the owner says when.** Nothing is pushed or published before that: not
    the code, the tag, the release or the wiki. The Store's package and texts
    (`package\store\listing.md`) are made for the same version.
 
@@ -693,7 +690,7 @@ New in 1.4.0 (2026-12-22):
   #210, #211, #215, #217, #234, #235 (#209), #236, #244, #247, #248, #253, #263, #268, #270,
   #272, #273, #275, #277, #279, #284, #285, #304.
 
-New in 1.4.2 (2026-12-28), besides its own Start, Search and Alt+Tab:
+Coming in 1.4.2 (committed locally after 1.4.1, pushed with the next release):
 
 - **Typing with a composing keyboard** (#417): `ui/ime.rs` tells Windows where the
   drawn text cursor is (`Painter::text_cursor`, taken in `redraw`), in three ways,
@@ -829,6 +826,12 @@ New in 1.4.1 (2026-12-27):
 - **The clipboard in one-line boxes** (`Field::on_char`, #393): Ctrl+C, X and V in
   every tab's box. A right click on one (`is_typing_box` in `ui/hit.rs`) has the
   same menu as in Notes; a tab names its box with `Panel::field`.
+- **A button for each window** (`[taskbar] separate_windows`, off at first,
+  `tasks::apart`): every window gets its own button, an app's other windows
+  right after its first one. The first keeps the app's key and pin, the rest
+  take `<app key>#<hwnd>` and the same pin, so they keep its icon and place;
+  `app_key` maps them back for dragging, and `on_screen` shows a window's own
+  button only on the screen that window is on.
 - **Middle-click closes** (`[taskbar] middle_close`, off at first,
   `tasks::middle_action`, #403): the only window or the one in front, never
   several at once; with none in front the previews show. The button has to go

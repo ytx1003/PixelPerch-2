@@ -526,6 +526,7 @@ pub fn pages() -> Vec<Page> {
                 row(k!("Clock on the dock"), k!("The notch already shows the time when nothing is playing"), toggle("taskbar", "clock", |c| c.taskbar.clock)),
                 row(k!("Volume with the wheel"), k!("Scroll over the dock to turn the volume"), toggle("taskbar", "wheel_volume", |c| c.taskbar.wheel_volume)),
                 row(k!("Middle-click closes an app"), k!("Off: it opens a new window, as on Windows' taskbar"), toggle("taskbar", "middle_close", |c| c.taskbar.middle_close)),
+                row(k!("A button for each window"), k!("Off: an app's windows share one button"), toggle("taskbar", "separate_windows", |c| c.taskbar.separate_windows)),
                 row(k!("Recycle Bin"), k!("Opens with a click; drop files on it to delete them"), toggle("taskbar", "recycle_bin", |c| c.taskbar.recycle_bin)),
                 row(k!("Show desktop"), k!("A thin strip at the end of the dock"), toggle("taskbar", "desktop", |c| c.taskbar.desktop)),
                 row(k!("Line on Show desktop"), k!("Without it, the strip lights up only under the pointer"), toggle("taskbar", "desktop_line", |c| c.taskbar.desktop && c.taskbar.desktop_line)),
@@ -798,7 +799,7 @@ mod tests {
             .collect();
         assert_eq!(
             keys,
-            ["enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "show_on_notification", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "start_opens", "search_opens", "win_keys", "mic", "network", "net_speed", "sound", "show_battery", "language", "ime", "battery", "quick", "clock", "wheel_volume", "middle_close", "recycle_bin", "desktop", "desktop_line", "zoom", "highlight", "speed", "height", "icons", "compact_status_icons", "gap"]
+            ["enabled", "shape", "width", "edge", "vertical_align", "autohide", "hide", "show_on_notification", "under", "monitors", "apps", "tray", "badges", "start_logo", "start", "search", "start_opens", "search_opens", "win_keys", "mic", "network", "net_speed", "sound", "show_battery", "language", "ime", "battery", "quick", "clock", "wheel_volume", "middle_close", "separate_windows", "recycle_bin", "desktop", "desktop_line", "zoom", "highlight", "speed", "height", "icons", "compact_status_icons", "gap"]
         );
     }
 

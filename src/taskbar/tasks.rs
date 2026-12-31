@@ -179,6 +179,8 @@ pub struct TaskList {
     arrived: Vec<String>,
     /// Apps whose last window went, and when; they keep their place a moment.
     gone: Vec<(String, Instant)>,
+    /// One button per window, not one per app.
+    separate: bool,
     groups: Vec<Group>,
 }
 
@@ -190,6 +192,14 @@ impl TaskList {
     pub fn set_pins(&mut self, pins: Vec<PinKeys>) {
         self.pins = pins;
         self.rebuild();
+    }
+
+    /// Whether each window has a button of its own.
+    pub fn set_separate(&mut self, on: bool) {
+        if self.separate != on {
+            self.separate = on;
+            self.rebuild();
+        }
     }
 
     /// Puts the pin in slot `from` in slot `to`, the others making way.
@@ -299,11 +309,26 @@ impl TaskList {
 
     /// Puts the unpinned app `key` where `target` is, which makes way.
     pub fn move_group(&mut self, key: &str, target: &str) {
-        let keys: Vec<String> = self.groups.iter().filter(|g| g.pin.is_none()).map(|g| g.key.clone()).collect();
+        let mut keys: Vec<String> = Vec::new();
+        for g in self.groups.iter().filter(|g| g.pin.is_none()) {
+            let k = self.app_key(&g.key).to_string();
+            if !keys.contains(&k) {
+                keys.push(k);
+            }
+        }
         let at = |k: &str| keys.iter().position(|x| x == k);
-        if let (Some(from), Some(to)) = (at(key), at(target)) {
+        if let (Some(from), Some(to)) = (at(self.app_key(key)), at(self.app_key(target))) {
             self.order = super::drag::moved(&keys, from, to);
             self.rebuild();
+        }
+    }
+
+    /// The app a button's key stands for: with `separate` on, the windows
+    /// after the first have keys of their own, the app's and `#` and the window.
+    fn app_key<'a>(&self, key: &'a str) -> &'a str {
+        match key.rsplit_once('#') {
+            Some((base, window)) if window.parse::<isize>().is_ok() && self.groups.iter().any(|g| g.key == base) => base,
+            _ => key,
         }
     }
 
@@ -333,6 +358,9 @@ impl TaskList {
         self.note_arrivals(&groups);
         let place = |list: &[String], g: &Group| list.iter().position(|k| *k == g.key).unwrap_or(usize::MAX);
         groups.sort_by_key(|g| g.pin.map_or((1, place(&self.order, g), place(&self.arrived, g)), |p| (0, p, 0)));
+        if self.separate {
+            groups = apart(groups);
+        }
         self.groups = groups;
         self.mark_flashing();
     }
@@ -362,13 +390,45 @@ impl TaskList {
     }
 }
 
+/// With `separate` on: a button per window. An app's first window keeps its
+/// button, pin and place; its other windows follow it, with the app's pin so
+/// they keep its icon and stay beside it.
+fn apart(groups: Vec<Group>) -> Vec<Group> {
+    let mut out = Vec::with_capacity(groups.len());
+    for g in groups {
+        if g.windows.len() < 2 {
+            out.push(g);
+            continue;
+        }
+        let (first, rest) = (g.windows[0], g.windows[1..].to_vec());
+        let extra: Vec<Group> = rest
+            .iter()
+            .map(|h| Group { key: format!("{}#{}", g.key, h), pin: g.pin, windows: vec![*h], flashing: g.flashing })
+            .collect();
+        out.push(Group { windows: vec![first], ..g });
+        out.extend(extra);
+    }
+    out
+}
+
+/// Whether `g` is a window's own button, one `apart` made: its key is
+/// another button's, `#` and the window.
+fn is_extra(g: &Group, groups: &[Group]) -> bool {
+    g.key.rsplit_once('#').is_some_and(|(base, h)| h.parse::<isize>().is_ok() && groups.iter().any(|o| o.key == base))
+}
+
 /// `groups` as the dock of one screen shows them: only windows `here`, and
 /// only apps with such a window or, with `pins`, pinned.
 pub fn on_screen(groups: &[Group], pins: bool, here: impl Fn(isize) -> bool) -> Vec<Group> {
     groups
         .iter()
-        .map(|g| Group { windows: g.windows.iter().copied().filter(|w| here(*w)).collect(), ..g.clone() })
-        .filter(|g| (pins && g.pin.is_some()) || !g.windows.is_empty())
+        .filter_map(|g| {
+            let windows: Vec<isize> = g.windows.iter().copied().filter(|w| here(*w)).collect();
+            // A pinned app with no window here stays on every screen; a
+            // window's own button shows on the screen that window is on.
+            let pin_only = pins && g.pin.is_some() && !is_extra(g, groups);
+            (pin_only || !windows.is_empty()).then(|| Group { windows, ..g.clone() })
+        })
         .collect()
 }
 
@@ -593,6 +653,40 @@ mod tests {
         t.forget_gone(Instant::now() + KEEP_PLACE + Duration::from_millis(1));
         t.upsert(w(3, "code.exe", None));
         assert_eq!(keys(&t), ["opera.exe", "code.exe"]);
+    }
+
+    #[test]
+    fn separate_windows_gives_each_window_a_button_beside_its_app() {
+        let mut t = TaskList::new();
+        t.upsert(w(1, "code.exe", None));
+        t.upsert(w(2, "opera.exe", None));
+        t.upsert(w(3, "code.exe", None));
+        assert_eq!(keys(&t), ["code.exe", "opera.exe"]);
+        t.set_separate(true);
+        assert_eq!(keys(&t), ["code.exe", "code.exe#3", "opera.exe"]);
+        // Each button is a window of its own: a click on it leaves the other be.
+        assert_eq!(t.groups()[1].windows, [3]);
+        assert_eq!(click_action(&t.groups()[1], Some(1), |_| false), TaskClick::Activate(3));
+        assert_eq!(click_action(&t.groups()[0], Some(1), |_| false), TaskClick::Minimize(1));
+        // The app's place stays its first window's: closing that one leaves
+        // the other where the app was.
+        t.remove(1);
+        assert_eq!(keys(&t), ["code.exe", "opera.exe"]);
+        // Back off: one button again.
+        t.set_separate(false);
+        assert_eq!(keys(&t), ["code.exe", "opera.exe"]);
+    }
+
+    #[test]
+    fn a_pinned_app_with_two_windows_keeps_its_pin_beside_them() {
+        let mut t = TaskList::new();
+        t.set_pins(vec![pin_exe(r"c:\a.exe"), pin_exe(r"c:\b.exe")]);
+        t.set_separate(true);
+        t.upsert(w(1, r"c:\a.exe", None));
+        t.upsert(w(2, r"c:\a.exe", None));
+        assert_eq!(keys(&t), [r"c:\a.exe", r"c:\a.exe#2", r"c:\b.exe"]);
+        assert_eq!(t.groups()[0].pin, Some(0));
+        assert_eq!(t.groups()[1].pin, Some(0), "the extra button keeps the app's icon and place");
     }
 
     #[test]

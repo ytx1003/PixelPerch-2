@@ -10,6 +10,7 @@
 0 min	0 分
 1 event	1 件の予定
 7 days	7 日間
+A button for each window	ウィンドウごとにボタン
 A note before events	予定の前に通知
 A thin strip at the end of the dock	ドックの端にある細いバー
 AI	AI
@@ -61,6 +62,7 @@ Group Policy	グループ ポリシー
 Hover	ホバー
 Local Security Policy	ローカル セキュリティ ポリシー
 Network connections	ネットワーク接続
+Off: an app's windows share one button	オフ: 同じアプリのウィンドウは 1 つのボタンを共有
 Open island	アイランドを開く
 Open island key	アイランドを開くキー
 Opens or closes the island from any app	どのアプリからでもアイランドを開閉します

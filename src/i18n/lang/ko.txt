@@ -10,6 +10,7 @@
 0 min	0분
 1 event	일정 1개
 7 days	7일
+A button for each window	창마다 버튼 하나
 A note before events	일정 전 알림
 A thin strip at the end of the dock	독 끝의 얇은 막대
 AI	AI
@@ -61,6 +62,7 @@ Group Policy	그룹 정책
 Hover	마우스 올리기
 Local Security Policy	로컬 보안 정책
 Network connections	네트워크 연결
+Off: an app's windows share one button	끔: 같은 앱의 창들이 버튼 하나를 공유
 Open island	아일랜드 열기
 Open island key	아일랜드 열기 키
 Opens or closes the island from any app	어떤 앱에서든 아일랜드를 열거나 닫습니다

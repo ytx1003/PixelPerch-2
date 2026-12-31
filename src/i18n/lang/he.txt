@@ -11,6 +11,7 @@
 0 min	0 דק'
 1 event	אירוע אחד
 7 days	7 ימים
+A button for each window	כפתור לכל חלון
 A note before events	תזכורת לפני אירועים
 A thin strip at the end of the dock	פס דק בקצה תחנת העגינה
 AI	בינה מלאכותית
@@ -335,6 +336,7 @@ Next: {}	הבא: {}
 Night light	אור לילה
 Night light can't be changed on this Windows build	לא ניתן לשנות את אור הלילה בגרסת Windows זו
 No AI apps found on this PC.	לא נמצאו יישומי בינה מלאכותית במחשב זה.
+Off: an app's windows share one button	כבוי: החלונות של אפליקציה חולקים כפתור אחד
 Paste	הדבק
 Select all	בחר הכול
 The AI apps on this PC are all in the AI tab.	כל יישומי הבינה המלאכותית במחשב זה כבר נמצאים בכרטיסיית הבינה המלאכותית.

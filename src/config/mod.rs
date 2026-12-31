@@ -759,6 +759,9 @@ pub struct TaskbarCfg {
     pub wheel_volume: bool,
     /// The middle button on an app closes its window, and doesn't open another (#403).
     pub middle_close: bool,
+    /// Every window of an app gets a button of its own, instead of its
+    /// windows sharing one button.
+    pub separate_windows: bool,
     /// Dock thickness in DIPs (32..=72): its height, or its width on a side edge.
     pub height: f32,
     /// Gap between the dock and the screen edge in DIPs (0..=24).
@@ -824,6 +827,7 @@ impl Default for TaskbarCfg {
             clock: false,
             wheel_volume: false,
             middle_close: false,
+            separate_windows: false,
             height: 48.0,
             gap: 8.0,
             icons: 100.0,

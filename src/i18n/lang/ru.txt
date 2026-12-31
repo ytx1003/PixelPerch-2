@@ -10,6 +10,7 @@
 0 min	0 мин
 1 event	1 событие
 7 days	7 дней
+A button for each window	Кнопка для каждого окна
 A note before events	Напоминание перед событиями
 A thin strip at the end of the dock	Тонкая полоса в конце дока
 AI	ИИ
@@ -61,6 +62,7 @@ Group Policy	Групповая политика
 Hover	Наведение
 Local Security Policy	Локальная политика безопасности
 Network connections	Сетевые подключения
+Off: an app's windows share one button	Выкл.: окна одной программы делят одну кнопку
 Open island	Открыть остров
 Open island key	Клавиша открытия острова
 Opens or closes the island from any app	Открывает или закрывает остров из любого приложения

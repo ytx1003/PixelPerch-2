@@ -10,6 +10,7 @@
 0 min	0 dk
 1 event	1 etkinlik
 7 days	7 gün
+A button for each window	Her pencereye bir düğme
 A note before events	Etkinliklerden önce hatırlatma
 A thin strip at the end of the dock	Dock'un sonunda ince bir şerit
 AI	Yapay zekâ
@@ -62,6 +63,7 @@ Group Policy	Grup İlkesi
 Hover	Üzerine gelme
 Local Security Policy	Yerel Güvenlik İlkesi
 Network connections	Ağ bağlantıları
+Off: an app's windows share one button	Kapalı: bir uygulamanın pencereleri tek düğmeyi paylaşır
 Open island	Adayı aç
 Open island key	Ada açma tuşu
 Opens or closes the island from any app	Herhangi bir uygulamadan adayı açar veya kapatır

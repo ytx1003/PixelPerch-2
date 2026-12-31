@@ -10,6 +10,7 @@
 0 min	0 分鐘
 1 event	1 個活動
 7 days	7 天
+A button for each window	每個視窗一個按鈕
 A note before events	活動前提醒
 A thin strip at the end of the dock	工作列末端的細條
 AI	AI
@@ -61,6 +62,7 @@ Group Policy	群組原則
 Hover	懸停
 Local Security Policy	本機安全性原則
 Network connections	網路連線
+Off: an app's windows share one button	關閉時：同一應用程式的視窗共用一個按鈕
 Open island	開啟島嶼
 Open island key	開啟島嶼的按鍵
 Opens or closes the island from any app	從任何應用程式開啟或關閉島嶼

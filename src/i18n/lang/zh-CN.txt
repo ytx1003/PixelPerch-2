@@ -10,6 +10,7 @@
 0 min	0 分钟
 1 event	1 个日程
 7 days	7 天
+A button for each window	每个窗口一个按钮
 A note before events	日程前提醒
 A thin strip at the end of the dock	程序坞末端的细条
 AI	AI
@@ -61,6 +62,7 @@ Group Policy	组策略
 Hover	悬停
 Local Security Policy	本地安全策略
 Network connections	网络连接
+Off: an app's windows share one button	关闭：同一应用的窗口共用一个按钮
 Open island	打开岛屿
 Open island key	打开岛屿的按键
 Opens or closes the island from any app	从任何应用程序打开或关闭岛屿

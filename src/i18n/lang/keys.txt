@@ -7,6 +7,7 @@
 2 years
 3 months
 7 days
+A button for each window
 A note before events
 A thin strip at the end of the dock
 AI
@@ -415,6 +416,7 @@ Notifications: set up
 Ocean
 Of the words in the island, the dock and Settings
 Off
+Off: an app's windows share one button
 Off: it opens a new window, as on Windows' taskbar
 Off: nothing is counted. It never leaves your PC.
 Off: the Windows key still opens Start

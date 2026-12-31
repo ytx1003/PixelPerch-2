@@ -10,6 +10,7 @@
 0 min	0 Min.
 1 event	1 Termin
 7 days	7 Tage
+A button for each window	Ein Knopf für jedes Fenster
 A note before events	Hinweis vor Terminen
 A thin strip at the end of the dock	Schmaler Streifen am Ende des Docks
 AI	KI
@@ -61,6 +62,7 @@ Group Policy	Gruppenrichtlinie
 Hover	Darüberfahren
 Local Security Policy	Lokale Sicherheitsrichtlinie
 Network connections	Netzwerkverbindungen
+Off: an app's windows share one button	Aus: die Fenster einer App teilen sich einen Knopf
 Open island	Insel öffnen
 Open island key	Taste zum Öffnen der Insel
 Opens or closes the island from any app	Öffnet oder schließt die Insel aus jeder beliebigen App

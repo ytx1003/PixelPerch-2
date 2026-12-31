@@ -10,6 +10,7 @@
 0 min	0 phút
 1 event	1 sự kiện
 7 days	7 ngày
+A button for each window	Mỗi cửa sổ một nút
 A note before events	Nhắc nhở trước sự kiện
 A thin strip at the end of the dock	Một dải mỏng ở cuối dock
 AI	AI
@@ -60,6 +61,7 @@ Group Policy	Chính sách nhóm
 Hover	Di chuột
 Local Security Policy	Chính sách bảo mật cục bộ
 Network connections	Kết nối mạng
+Off: an app's windows share one button	Tắt: các cửa sổ của một ứng dụng dùng chung một nút
 Open island	Mở đảo
 Open island key	Phím mở đảo
 Opens or closes the island from any app	Mở hoặc đóng đảo từ bất kỳ ứng dụng nào

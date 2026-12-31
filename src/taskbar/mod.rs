@@ -510,6 +510,7 @@ fn sync_in_place(h: &mut Host, cfg: &Config, pins_changed: bool) {
     if pins_changed {
         h.load_pins();
     }
+    h.tasks.set_separate(h.cfg.separate_windows);
     h.set_theme(cfg.active_theme());
     h.read_lang();
     h.refresh_tray();
@@ -772,6 +773,7 @@ impl Host {
         }
         h.keep_space();
         h.load_pins();
+        h.tasks.set_separate(cfg.taskbar.separate_windows);
         h.watch_tasks();
         for w in winwatch::enum_tasks() {
             h.tasks.upsert(w);

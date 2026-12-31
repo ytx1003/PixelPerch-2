@@ -10,6 +10,7 @@
 0 min	0 मिनट
 1 event	1 इवेंट
 7 days	7 दिन
+A button for each window	हर विंडो के लिए एक बटन
 A note before events	इवेंट से पहले रिमाइंडर
 A thin strip at the end of the dock	डॉक के अंत में एक पतली पट्टी
 AI	AI
@@ -61,6 +62,7 @@ Group Policy	समूह नीति
 Hover	होवर
 Local Security Policy	स्थानीय सुरक्षा नीति
 Network connections	नेटवर्क कनेक्शन
+Off: an app's windows share one button	बंद: एक ऐप की विंडो एक ही बटन साझा करती हैं
 Open island	आइलैंड खोलें
 Open island key	आइलैंड खोलने की कुंजी
 Opens or closes the island from any app	किसी भी ऐप से आइलैंड को खोलता या बंद करता है
