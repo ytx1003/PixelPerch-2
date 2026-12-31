@@ -1,1 +1,35 @@
+name: Build exe
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Name the program as the app, not as a setup
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/PixelPerch | Out-Null
+          $latin = [Text.Encoding]::GetEncoding(28591)
+          $src = 'target/release/pixelperch.exe'
+          $dst = 'dist/PixelPerch/pixelperch.exe'
+          $text = $latin.GetString([IO.File]::ReadAllBytes($src))
+          $setup = 'packageName="PixelPerch.SetupApp"'
+          $app = 'packageName="PixelPerch.Personal"'
+          if ([regex]::Matches($text, [regex]::Escape($setup)).Count -ne 1) { throw 'the program names its package more or less than once' }
+          [IO.File]::WriteAllBytes($dst, $latin.GetBytes($text.Replace($setup, $app)))
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PixelPerch-separate-windows
+          path: dist/PixelPerch
